@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="CashVelo is a personal finance and Wi-Fi usage tracker. Manage income, expenses, budgets, savings goals and data usage in one dashboard.">
+  <meta name="description" content="CashVelo is a personal finance tracker. Manage income, expenses, budgets, savings goals and spending analytics in one simple dashboard.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://stevegit22.github.io/pocketflow/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CashVelo">
   <meta property="og:title" content="CashVelo — Personal Finance & Expense Tracker">
-  <meta property="og:description" content="Track income, expenses, budgets, savings goals and Wi-Fi usage in one simple dashboard.">
+  <meta property="og:description" content="Track income, expenses, budgets, savings goals and spending analytics in one simple dashboard.">
   <meta property="og:url" content="https://stevegit22.github.io/pocketflow/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="CashVelo — Personal Finance Tracker">
-  <meta name="twitter:description" content="Manage your money, budgets, savings goals and Wi-Fi usage with CashVelo.">
+  <meta name="twitter:description" content="Manage your money, budgets, savings goals and spending with CashVelo.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CashVelo">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -29,11 +29,10 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">P</span><span>Pocket<span class="brand-light">Flow</span><small>PERSONAL DASHBOARD</small></span></a>
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>Cash<span class="brand-light">Velo</span><small>PERSONAL FINANCE</small></span></a>
       <div class="side-label">WORKSPACE</div>
       <button class="nav-btn active" data-tab="overview"><span>◫</span> Overview</button>
       <button class="nav-btn" data-tab="money"><span>↗</span> Income & payments</button>
-      <button class="nav-btn" data-tab="wifi"><span>⌁</span> Wi-Fi tracker</button>
       <button class="nav-btn" data-tab="plans"><span>▤</span> Budgets & goals</button>
       <button class="nav-btn" data-tab="analytics"><span>▥</span> Analytics</button>
       <div class="sidebar-bottom">
@@ -49,12 +48,11 @@
       </header>
 
       <section class="page active" id="page-overview">
-        <div class="welcome-row"><div><h2>Your month, at a glance.</h2><p>A clearer view of where your money and data go.</p></div><button class="primary-btn" id="quick-add">＋ Add transaction</button></div>
+        <div class="welcome-row"><div><h2>Your month, at a glance.</h2><p>A clearer view of where your money goes.</p></div><button class="primary-btn" id="quick-add">＋ Add transaction</button></div>
         <div class="stats-grid">
           <article class="stat-card income-card"><div class="stat-top"><span>MONTHLY INCOME</span><span class="stat-icon">↗</span></div><strong id="ov-income">EGP 0.00</strong><small>Money received this month</small></article>
           <article class="stat-card expense-card"><div class="stat-top"><span>MONTHLY PAYMENTS</span><span class="stat-icon">↘</span></div><strong id="ov-expense">EGP 0.00</strong><small>Money paid this month</small></article>
           <article class="stat-card balance-card"><div class="stat-top"><span>NET THIS MONTH</span><span class="stat-icon">◈</span></div><strong id="ov-net">EGP 0.00</strong><small>Income minus payments</small></article>
-          <article class="stat-card wifi-card"><div class="stat-top"><span>WI-FI USED THIS MONTH</span><span class="stat-icon">⌁</span></div><strong id="ov-wifi">0 GB</strong><small id="ov-wifi-count">0 manual entries</small></article>
         </div>
         <div class="content-grid">
           <article class="panel"><div class="panel-head"><div><h3>Money activity</h3><p>Income and payments this month</p></div><button class="text-btn" data-go="money">View all →</button></div><div class="chart-wrap"><canvas id="money-chart" height="210"></canvas></div><div class="legend"><span><i class="legend-dot green"></i> Income</span><span><i class="legend-dot orange"></i> Payments</span></div></article>
@@ -68,13 +66,6 @@
         <div class="table-panel"><div class="table-head"><span>DESCRIPTION</span><span>CATEGORY</span><span>DATE</span><span>AMOUNT</span><span></span></div><div id="money-list"></div></div>
       </section>
 
-      <section class="page" id="page-wifi">
-        <div class="section-intro"><div><h2>Wi-Fi usage</h2><p>Manually log your data usage and keep track of your monthly total.</p></div><button class="primary-btn" id="add-wifi">＋ Log usage</button></div>
-        <div class="wifi-summary"><div><span class="summary-label">TOTAL USED THIS MONTH</span><strong id="wifi-total">0 GB</strong><small id="wifi-entries">0 entries recorded</small></div><div class="usage-ring" id="usage-ring"><div><b id="usage-percent">—</b><small>of limit</small></div></div><div class="limit-setting"><label for="data-limit">Monthly data limit</label><div class="limit-input"><input type="number" id="data-limit" min="0" step="1" value="0"><span>GB</span></div><small>Set to 0 if you have no fixed limit.</small></div></div>
-        <div class="filter-row"><h3 class="subheading">Usage history</h3><input type="month" id="wifi-month"></div>
-        <div class="table-panel"><div class="table-head wifi-table-head"><span>NOTE / DEVICE</span><span>DATE</span><span>DATA USED</span><span></span></div><div id="wifi-list"></div></div>
-        <p class="hint">Tip: enter the amount shown by your router or internet provider. This tracker does not read your router automatically.</p>
-      </section>
 
       <section class="page" id="page-plans">
         <div class="section-intro"><div><h2>Budgets & savings goals</h2><p>Set a monthly spending limit and track what you're saving for.</p></div></div>
@@ -142,7 +133,7 @@
   </div>
 
   <nav class="mobile-nav">
-    <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="wifi"><span>⌁</span><small>Wi-Fi</small></button><button class="nav-btn" data-tab="plans"><span>▤</span><small>Plans</small></button><button class="nav-btn" data-tab="analytics"><span>▥</span><small>Stats</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+    <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="plans"><span>▤</span><small>Plans</small></button><button class="nav-btn" data-tab="analytics"><span>▥</span><small>Stats</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
   </nav>
 
   <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>
@@ -152,11 +143,6 @@
     <label>Date<input id="money-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-money">Delete</button><button type="submit" class="primary-btn">Save record</button></div>
   </form></dialog>
 
-  <dialog id="wifi-dialog" class="modal"><form method="dialog" id="wifi-form"><div class="modal-head"><div><span class="eyebrow">WI-FI TRACKER</span><h2 id="wifi-modal-title">Log data usage</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>
-    <input type="hidden" id="wifi-id"><label>Note / device<input id="wifi-note" maxlength="80" placeholder="e.g. Home router, Gaming PC"></label>
-    <div class="form-two"><label>Data used<input id="wifi-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Unit<select id="wifi-unit"><option value="GB">GB</option><option value="MB">MB</option></select></label></div>
-    <label>Date<input id="wifi-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-wifi">Delete</button><button type="submit" class="primary-btn">Save usage</button></div>
-  </form></dialog>
   <div id="toast" class="toast"></div>
   <script src="config.js"></script>
   <script src="app.js"></script>
