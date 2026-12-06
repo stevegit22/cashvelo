@@ -1,6 +1,6 @@
 {
-  "name": "PocketFlow — Money & Wi-Fi",
-  "short_name": "PocketFlow",
+  "name": "CashVelo — Money & Wi-Fi",
+  "short_name": "CashVelo",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
