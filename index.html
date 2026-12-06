@@ -67,7 +67,7 @@
             <label>Supabase anon / publishable key<input id="sb-key" placeholder="sb_publishable_... or anon key"></label>
             <div class="button-row"><button class="primary-btn" id="connect-cloud">Connect & sign in</button><button class="secondary-btn" id="disconnect-cloud">Disconnect</button></div>
             <div id="cloud-status" class="status-message">Not connected. Your records are currently stored on this device only.</div>
-            <div id="auth-area" class="auth-area hidden"><label>Email address<input type="email" id="auth-email" placeholder="you@example.com"></label><button class="secondary-btn" id="send-link">Email me a sign-in link</button></div>
+            <div id="auth-area" class="auth-area hidden"><label>Email address<input type="email" id="auth-email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="auth-password" autocomplete="current-password" placeholder="At least 6 characters"></label><div class="button-row"><button class="primary-btn" id="password-signin">Sign in</button><button class="secondary-btn" id="password-signup">Create account</button></div><button class="text-btn" id="password-reset" type="button">Forgot password?</button></div>
           </article>
           <article class="panel settings-panel"><div class="panel-head"><div><h3>Preferences</h3><p>Choose how amounts and dates appear.</p></div></div>
             <label>Currency<select id="currency"><option value="EGP">EGP — Egyptian pound</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="SAR">SAR — Saudi riyal</option><option value="GBP">GBP — British pound</option></select></label>
