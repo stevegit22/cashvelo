@@ -1,6 +1,6 @@
-# CashVelo — Personal Finance & Wi-Fi Tracker
+# CashVelo — Personal Finance Tracker
 
-CashVelo is a responsive personal finance and Wi-Fi usage tracker for the browser and Android. It includes optional Supabase cloud sync so you can use the same account across devices.
+CashVelo is a responsive personal finance tracker for the browser and Android. It includes optional Supabase cloud sync so you can use the same account across devices.
 
 > **Project status:** Active development. Features and setup instructions may change as the app is improved.
 
@@ -32,10 +32,6 @@ For the newest Android build, open **Releases** and download the APK attached to
 - Export transaction data as CSV for use in spreadsheet apps.
 - Export a JSON backup of your CashVelo data.
 
-### Wi-Fi / data tracker
-- Manually log data usage in GB or MB.
-- View monthly usage totals.
-- Set an optional monthly data limit.
 
 ### Accounts and cloud sync
 - Use Local mode to keep records on the current browser/device.
@@ -52,7 +48,7 @@ For the newest Android build, open **Releases** and download the APK attached to
 ## Getting started
 
 1. Open the [CashVelo web app](https://stevegit22.github.io/pocketflow/).
-2. Explore Overview, Income & Payments, Wi-Fi Tracker, Budgets & Goals, Analytics, and Settings.
+2. Explore Overview, Income & Payments, Budgets & Goals, Analytics, and Settings.
 3. Add your records.
 4. In Local mode, records stay in that browser on that device.
 5. To access records across devices, configure Supabase and sign in with the same account on each device.
@@ -170,10 +166,9 @@ If the app still looks old:
 - Local records are stored per browser/device. They do not automatically move to another device unless cloud sync is configured and you are signed in.
 - Before clearing browser data, changing browsers, or resetting a device, export a JSON backup.
 - Keep a separate backup of important data; cloud sync is not a substitute for an independent backup.
-- The Wi-Fi tracker is a manual usage log. It does not read router traffic or automatically connect to an ISP account.
 - Supabase JS is loaded from jsDelivr. Google Fonts may also require an internet connection.
 - Offline availability depends on the app having been loaded and cached previously; some features still require an internet connection.
-- CashVelo is a personal tracking tool, not a bank account or financial institution.
+- CashVelo is a personal finance tracking tool, not a bank account or financial institution.
 - iPhone installation is currently through Safari's **Add to Home Screen** PWA option; there is no native IPA release.
 
 ## Repository
