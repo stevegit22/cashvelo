@@ -84,7 +84,7 @@
     <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="wifi"><span>⌁</span><small>Wi-Fi</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
   </nav>
 
-  <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button class="close-btn" value="cancel">×</button></div>
+  <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>
     <input type="hidden" id="money-id"><div class="type-switch"><button type="button" class="type-choice selected" data-type="income">↗ Income</button><button type="button" class="type-choice" data-type="expense">↘ Payment</button></div>
     <label>Description<input id="money-description" required maxlength="80" placeholder="e.g. Monthly salary, Internet bill"></label>
     <div class="form-two"><label>Amount<input id="money-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select id="money-category"><option>Salary</option><option>Freelance</option><option>Gift</option><option>Food</option><option>Bills</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Other</option></select></label></div>
