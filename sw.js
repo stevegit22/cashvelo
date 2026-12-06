@@ -1,5 +1,5 @@
-const CACHE='pocketflow-v8';
-const FILES=['./','./index.html','./styles.css','./app.js','./config.js','./manifest.json','./icon.svg'];
+const CACHE='pocketflow-v9';
+const FILES=['./','./index.html','./styles.css','./app.js','./config.js','./manifest.json','./icon.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
