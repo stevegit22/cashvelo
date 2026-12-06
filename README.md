@@ -6,9 +6,9 @@ CashVelo is a responsive personal finance tracker for the browser and Android. I
 
 ## Open CashVelo
 
-- **Web app:** https://stevegit22.github.io/pocketflow/
-- **Android APK releases:** https://github.com/stevegit22/pocketflow/releases
-- **Source code:** https://github.com/stevegit22/pocketflow
+- **Web app:** https://stevegit22.github.io/cashvelo/
+- **Android APK releases:** https://github.com/stevegit22/cashvelo/releases
+- **Source code:** https://github.com/stevegit22/cashvelo
 
 For the newest Android build, open **Releases** and download the APK attached to the latest release. Only install APKs from a source you trust.
 
@@ -47,7 +47,7 @@ For the newest Android build, open **Releases** and download the APK attached to
 
 ## Getting started
 
-1. Open the [CashVelo web app](https://stevegit22.github.io/pocketflow/).
+1. Open the [CashVelo web app](https://stevegit22.github.io/cashvelo/).
 2. Explore Overview, Income & Payments, Budgets & Goals, Analytics, and Settings.
 3. Add your records.
 4. In Local mode, records stay in that browser on that device.
@@ -57,7 +57,7 @@ For the newest Android build, open **Releases** and download the APK attached to
 
 ### Android (APK)
 
-1. Open the [CashVelo GitHub Releases](https://github.com/stevegit22/pocketflow/releases).
+1. Open the [CashVelo GitHub Releases](https://github.com/stevegit22/cashvelo/releases).
 2. Open the latest release.
 3. Download its APK file.
 4. Open the downloaded APK on your Android device.
@@ -71,7 +71,7 @@ Android may show a security warning for apps installed outside the Play Store. O
 CashVelo can be added to the iPhone or iPad Home Screen as a web app. This is **not a native iOS IPA**.
 
 1. Open Safari on your iPhone or iPad.
-2. Visit https://stevegit22.github.io/pocketflow/.
+2. Visit https://stevegit22.github.io/cashvelo/.
 3. Tap the **Share** button.
 4. Choose **Add to Home Screen**. If the option is not visible, scroll through the share actions.
 5. Confirm the name and tap **Add**.
@@ -81,7 +81,7 @@ The PWA uses iOS Safari's web-app capabilities. Some native iOS features and bac
 
 ### Desktop browser
 
-Open https://stevegit22.github.io/pocketflow/ in a supported browser. If the browser offers an install option, you can use it to add CashVelo to your desktop or app launcher.
+Open https://stevegit22.github.io/cashvelo/ in a supported browser. If the browser offers an install option, you can use it to add CashVelo to your desktop or app launcher.
 
 ## Cloud sync setup (Supabase)
 
@@ -129,7 +129,7 @@ This repository is configured for GitHub Pages.
 
 1. Push your changes to the `main` branch.
 2. Open the repository's **Actions** tab and wait for the Pages workflow to finish successfully.
-3. Visit https://stevegit22.github.io/pocketflow/.
+3. Visit https://stevegit22.github.io/cashvelo/.
 4. If the new version does not appear, use the force-refresh steps below.
 
 ## Android APK build and release
@@ -138,7 +138,7 @@ The repository includes an Android GitHub Actions workflow at `.github/workflows
 
 - The workflow builds the Android debug APK.
 - It can run automatically for relevant changes or be started manually from **Actions** using **Run workflow**, if enabled.
-- When the workflow completes successfully, check the run summary and the [Releases page](https://github.com/stevegit22/pocketflow/releases) for the APK.
+- When the workflow completes successfully, check the run summary and the [Releases page](https://github.com/stevegit22/cashvelo/releases) for the APK.
 - A workflow starting or showing a warning does not mean the APK is ready; wait for a successful completed run and confirm that the release asset is present.
 
 ## Troubleshooting: refresh and cached versions
@@ -173,4 +173,4 @@ If the app still looks old:
 
 ## Repository
 
-Source code, issues, and updates: https://github.com/stevegit22/pocketflow
+Source code, issues, and updates: https://github.com/stevegit22/cashvelo
