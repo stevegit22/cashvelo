@@ -1,10 +1,10 @@
-# PocketFlow — Personal Finance & Wi-Fi Tracker
+# CashVelo — Personal Finance & Wi-Fi Tracker
 
-PocketFlow is a responsive personal finance and Wi-Fi usage tracker for the browser and Android. It includes optional Supabase cloud sync so you can use the same account across devices.
+CashVelo is a responsive personal finance and Wi-Fi usage tracker for the browser and Android. It includes optional Supabase cloud sync so you can use the same account across devices.
 
 > **Project status:** Active development. Features and setup instructions may change as the app is improved.
 
-## Open PocketFlow
+## Open CashVelo
 
 - **Web app:** https://stevegit22.github.io/pocketflow/
 - **Android APK releases:** https://github.com/stevegit22/pocketflow/releases
@@ -30,7 +30,7 @@ For the newest Android build, open **Releases** and download the APK attached to
 ### Analytics and backups
 - View spending analytics and category breakdowns.
 - Export transaction data as CSV for use in spreadsheet apps.
-- Export a JSON backup of your PocketFlow data.
+- Export a JSON backup of your CashVelo data.
 
 ### Wi-Fi / data tracker
 - Manually log data usage in GB or MB.
@@ -51,58 +51,58 @@ For the newest Android build, open **Releases** and download the APK attached to
 
 ## Getting started
 
-1. Open the [PocketFlow web app](https://stevegit22.github.io/pocketflow/).
+1. Open the [CashVelo web app](https://stevegit22.github.io/pocketflow/).
 2. Explore Overview, Income & Payments, Wi-Fi Tracker, Budgets & Goals, Analytics, and Settings.
 3. Add your records.
 4. In Local mode, records stay in that browser on that device.
 5. To access records across devices, configure Supabase and sign in with the same account on each device.
 
-## Install PocketFlow
+## Install CashVelo
 
 ### Android (APK)
 
-1. Open the [PocketFlow GitHub Releases](https://github.com/stevegit22/pocketflow/releases).
+1. Open the [CashVelo GitHub Releases](https://github.com/stevegit22/pocketflow/releases).
 2. Open the latest release.
 3. Download its APK file.
 4. Open the downloaded APK on your Android device.
 5. If Android asks, allow installation from that source, then complete installation.
-6. Open PocketFlow and sign in to your account if cloud sync is configured.
+6. Open CashVelo and sign in to your account if cloud sync is configured.
 
-Android may show a security warning for apps installed outside the Play Store. Only install an APK you have obtained from the official PocketFlow repository.
+Android may show a security warning for apps installed outside the Play Store. Only install an APK you have obtained from the official CashVelo repository.
 
 ### iPhone and iPad (web app / PWA)
 
-PocketFlow can be added to the iPhone or iPad Home Screen as a web app. This is **not a native iOS IPA**.
+CashVelo can be added to the iPhone or iPad Home Screen as a web app. This is **not a native iOS IPA**.
 
 1. Open Safari on your iPhone or iPad.
 2. Visit https://stevegit22.github.io/pocketflow/.
 3. Tap the **Share** button.
 4. Choose **Add to Home Screen**. If the option is not visible, scroll through the share actions.
 5. Confirm the name and tap **Add**.
-6. Launch PocketFlow from its new Home Screen icon.
+6. Launch CashVelo from its new Home Screen icon.
 
 The PWA uses iOS Safari's web-app capabilities. Some native iOS features and background behavior may differ from a native App Store app. An IPA is not currently provided.
 
 ### Desktop browser
 
-Open https://stevegit22.github.io/pocketflow/ in a supported browser. If the browser offers an install option, you can use it to add PocketFlow to your desktop or app launcher.
+Open https://stevegit22.github.io/pocketflow/ in a supported browser. If the browser offers an install option, you can use it to add CashVelo to your desktop or app launcher.
 
 ## Cloud sync setup (Supabase)
 
-PocketFlow uses Supabase Auth and a Postgres table for optional cross-device sync.
+CashVelo uses Supabase Auth and a Postgres table for optional cross-device sync.
 
 1. Create a project at [Supabase](https://supabase.com/).
 2. In the Supabase dashboard, open **SQL Editor**.
 3. Paste the full contents of `supabase.sql` and run it. This creates the records table and its Row Level Security (RLS) policies.
 4. Open **Project Settings → API** (or **API Keys**). Copy the Project URL and the anon/public or publishable key.
 5. Never put a Supabase `service_role` key or secret key in this browser app.
-6. In PocketFlow, open **Settings** and enter the Project URL and public/publishable key if they are not already configured.
+6. In CashVelo, open **Settings** and enter the Project URL and public/publishable key if they are not already configured.
 7. Create an account or sign in using your email address and password.
 8. Sign in on your other devices using the same account.
 
 ### Supabase authentication notes
 
-- PocketFlow uses email + password authentication.
+- CashVelo uses email + password authentication.
 - New-account creation may require email confirmation if **Confirm email** is enabled in Supabase Auth settings.
 - If confirmation is disabled, account creation can sign in immediately, depending on the Supabase project configuration.
 - If password recovery is needed, use the password reset option in the app.
@@ -118,7 +118,7 @@ PocketFlow uses Supabase Auth and a Postgres table for optional cross-device syn
 
 ## Run the project locally
 
-You can run PocketFlow from a local web server, such as VS Code Live Server.
+You can run CashVelo from a local web server, such as VS Code Live Server.
 
 1. Download or clone this repository.
 2. Open the project folder in your editor.
@@ -147,7 +147,7 @@ The repository includes an Android GitHub Actions workflow at `.github/workflows
 
 ## Troubleshooting: refresh and cached versions
 
-PocketFlow uses a service worker so it can load cached app files when offline. Sometimes Chrome may continue displaying an older cached version after a deployment.
+CashVelo uses a service worker so it can load cached app files when offline. Sometimes Chrome may continue displaying an older cached version after a deployment.
 
 **Normal refresh:** Press `Ctrl + R` or click the browser refresh button.
 
@@ -162,7 +162,7 @@ If the app still looks old:
 
 1. Confirm the latest GitHub Pages deployment completed successfully in the repository's **Actions** tab.
 2. Open the web app and perform one force refresh.
-3. Close the PocketFlow tab, open it again, and check the version.
+3. Close the CashVelo tab, open it again, and check the version.
 4. Do not clear all browser data or site storage as a first step; that can remove locally saved records.
 
 ## Important notes and limitations
@@ -173,7 +173,7 @@ If the app still looks old:
 - The Wi-Fi tracker is a manual usage log. It does not read router traffic or automatically connect to an ISP account.
 - Supabase JS is loaded from jsDelivr. Google Fonts may also require an internet connection.
 - Offline availability depends on the app having been loaded and cached previously; some features still require an internet connection.
-- PocketFlow is a personal tracking tool, not a bank account or financial institution.
+- CashVelo is a personal tracking tool, not a bank account or financial institution.
 - iPhone installation is currently through Safari's **Add to Home Screen** PWA option; there is no native IPA release.
 
 ## Repository
