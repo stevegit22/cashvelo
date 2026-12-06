@@ -1,3 +1,5 @@
+____________STILL IN PROGRESS____________
+
 # PocketFlow — Money & Wi-Fi tracker
 
 A responsive, installable web app (PWA) for monthly income, payments and manually entered Wi-Fi usage.
