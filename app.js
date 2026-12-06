@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const today=()=>new Date().toISOString().slice(0,10), monthNow=()=>today().slice(0,7);
 let money=[], wifi=[], settings={currency:'EGP',name:'',limit:0}, filter='all', moneyType='income', sb=null, user=null;
 const KEY='pocketflow-v1';
-$('.close-btn').forEach(b=>b.addEventListener('click',()=>b.closest('dialog')?.close('cancel')));
+$( '.close-btn').forEach(b=>b.addEventListener('click',()=>b.closest('dialog')?.close('cancel')));
 let activeStorageKey=KEY;
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(activeStorageKey)||'{}');money=d.money||[];wifi=d.wifi||[];settings={...settings,...(d.settings||{})}}catch(e){money=[];wifi=[]}}
 function saveLocal(){localStorage.setItem(activeStorageKey,JSON.stringify({money,wifi,settings}));}
