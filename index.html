@@ -19,6 +19,8 @@
       <button class="nav-btn active" data-tab="overview"><span>◫</span> Overview</button>
       <button class="nav-btn" data-tab="money"><span>↗</span> Income & payments</button>
       <button class="nav-btn" data-tab="wifi"><span>⌁</span> Wi-Fi tracker</button>
+      <button class="nav-btn" data-tab="plans"><span>▤</span> Budgets & goals</button>
+      <button class="nav-btn" data-tab="analytics"><span>▥</span> Analytics</button>
       <div class="sidebar-bottom">
         <div class="sync-card"><span class="sync-dot"></span><div><b id="sync-title">Local mode</b><small id="sync-sub">Connect cloud in Settings</small></div></div>
         <button class="nav-btn" data-tab="settings"><span>⚙</span> Settings</button>
@@ -47,7 +49,7 @@
 
       <section class="page" id="page-money">
         <div class="section-intro"><div><h2>Income & payments</h2><p>Keep every incoming and outgoing amount organized by month.</p></div><button class="primary-btn" id="add-money">＋ Add record</button></div>
-        <div class="filter-row"><div class="segmented"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="income">Income</button><button class="filter" data-filter="expense">Payments</button></div><input type="month" id="money-month"></div>
+        <div class="filter-row"><input id="money-search" class="search-input" type="search" placeholder="Search description or category…"><div class="segmented"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="income">Income</button><button class="filter" data-filter="expense">Payments</button></div><input type="month" id="money-month"></div>
         <div class="table-panel"><div class="table-head"><span>DESCRIPTION</span><span>CATEGORY</span><span>DATE</span><span>AMOUNT</span><span></span></div><div id="money-list"></div></div>
       </section>
 
@@ -57,6 +59,50 @@
         <div class="filter-row"><h3 class="subheading">Usage history</h3><input type="month" id="wifi-month"></div>
         <div class="table-panel"><div class="table-head wifi-table-head"><span>NOTE / DEVICE</span><span>DATE</span><span>DATA USED</span><span></span></div><div id="wifi-list"></div></div>
         <p class="hint">Tip: enter the amount shown by your router or internet provider. This tracker does not read your router automatically.</p>
+      </section>
+
+      <section class="page" id="page-plans">
+        <div class="section-intro"><div><h2>Budgets & savings goals</h2><p>Set a monthly spending limit and track what you're saving for.</p></div></div>
+        <div class="plans-grid">
+          <article class="panel plan-panel">
+            <div class="panel-head"><div><h3>Monthly spending budget</h3><p>Compared with this month's recorded payments.</p></div><span class="plan-icon">▤</span></div>
+            <label class="plan-label" for="monthly-budget">Budget limit (<span id="budget-currency">EGP</span>)</label>
+            <div class="plan-form"><input id="monthly-budget" type="number" min="0" step="0.01" placeholder="Set your monthly limit"><button class="primary-btn" id="save-budget">Save budget</button></div>
+            <div class="progress-track"><i id="budget-progress"></i></div>
+            <div class="plan-foot"><span id="budget-spent">Spent: EGP 0.00</span><b id="budget-left">Set a budget to begin</b></div>
+          </article>
+          <article class="panel plan-panel">
+            <div class="panel-head"><div><h3>Savings goals</h3><p>Create goals and update how much you've saved.</p></div><span class="plan-icon">◎</span></div>
+            <form id="goal-form" class="stack-form">
+              <input id="goal-name" maxlength="60" required placeholder="Goal name (e.g. New PC fund)">
+              <div class="form-two"><input id="goal-target" type="number" min="1" step="0.01" required placeholder="Target amount"><input id="goal-saved" type="number" min="0" step="0.01" value="0" placeholder="Already saved"></div>
+              <button class="primary-btn" type="submit">＋ Add savings goal</button>
+            </form>
+            <div id="goals-list" class="plans-list"></div>
+          </article>
+        </div>
+        <article class="panel recurring-panel">
+          <div class="panel-head"><div><h3>Recurring payments</h3><p>Track regular bills and subscriptions. These are reminders, not automatic payments.</p></div><span class="plan-icon">⟳</span></div>
+          <form id="recurring-form" class="recurring-form">
+            <input id="recurring-name" maxlength="60" required placeholder="Payment name">
+            <input id="recurring-amount" type="number" min="0.01" step="0.01" required placeholder="Amount">
+            <label>Due day <input id="recurring-day" type="number" min="1" max="31" value="1" required></label>
+            <button class="primary-btn" type="submit">＋ Add payment</button>
+          </form>
+          <div id="recurring-list" class="plans-list"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="section-intro"><div><h2>Spending analytics</h2><p>Live summaries calculated from your own PocketFlow records.</p></div><button class="secondary-btn" id="export-csv">Export CSV</button></div>
+        <div class="stats-grid analytics-stats">
+          <article class="stat-card"><div class="stat-top">TOP SPENDING CATEGORY</div><strong id="analytics-top">—</strong><small id="analytics-top-total">No payments yet</small></article>
+          <article class="stat-card"><div class="stat-top">AVERAGE DAILY SPEND</div><strong id="analytics-average">EGP 0.00</strong><small>This month so far</small></article>
+          <article class="stat-card"><div class="stat-top">SAVINGS RATE</div><strong id="analytics-rate">—</strong><small>Income minus payments</small></article>
+          <article class="stat-card"><div class="stat-top">ACTIVE RECURRING</div><strong id="analytics-recurring">EGP 0.00</strong><small>Monthly reminders</small></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><h3>Spending by category</h3><p>Based on this month's payments.</p></div></div><div id="category-breakdown" class="category-breakdown"></div></article>
+        <article class="panel export-panel"><div class="panel-head"><div><h3>Backup & export</h3><p>Keep a copy of your records whenever you need one.</p></div></div><div class="button-row"><button class="primary-btn" id="analytics-export-json">Export JSON backup</button><button class="secondary-btn" id="analytics-export-csv">Export CSV</button></div></article>
       </section>
 
       <section class="page" id="page-settings">
@@ -81,7 +127,7 @@
   </div>
 
   <nav class="mobile-nav">
-    <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="wifi"><span>⌁</span><small>Wi-Fi</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+    <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="wifi"><span>⌁</span><small>Wi-Fi</small></button><button class="nav-btn" data-tab="plans"><span>▤</span><small>Plans</small></button><button class="nav-btn" data-tab="analytics"><span>▥</span><small>Stats</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
   </nav>
 
   <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>

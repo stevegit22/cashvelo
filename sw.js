@@ -1,4 +1,4 @@
-const CACHE='pocketflow-v7';
+const CACHE='pocketflow-v8';
 const FILES=['./','./index.html','./styles.css','./app.js','./config.js','./manifest.json','./icon.svg'];
 
 self.addEventListener('install',event=>{
