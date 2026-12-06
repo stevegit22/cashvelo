@@ -86,12 +86,12 @@
 
   <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>
     <input type="hidden" id="money-id"><div class="type-switch"><button type="button" class="type-choice selected" data-type="income">↗ Income</button><button type="button" class="type-choice" data-type="expense">↘ Payment</button></div>
-    <label>Description<input id="money-description" required maxlength="80" placeholder="e.g. Monthly salary, Internet bill"></label>
+    <label>Description<input id="money-description" maxlength="80" placeholder="e.g. Monthly salary, Internet bill"></label>
     <div class="form-two"><label>Amount<input id="money-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select id="money-category"><option>Salary</option><option>Freelance</option><option>Gift</option><option>Food</option><option>Bills</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Other</option></select></label></div>
     <label>Date<input id="money-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-money">Delete</button><button type="submit" class="primary-btn">Save record</button></div>
   </form></dialog>
 
-  <dialog id="wifi-dialog" class="modal"><form method="dialog" id="wifi-form"><div class="modal-head"><div><span class="eyebrow">WI-FI TRACKER</span><h2 id="wifi-modal-title">Log data usage</h2></div><button class="close-btn" value="cancel">×</button></div>
+  <dialog id="wifi-dialog" class="modal"><form method="dialog" id="wifi-form"><div class="modal-head"><div><span class="eyebrow">WI-FI TRACKER</span><h2 id="wifi-modal-title">Log data usage</h2></div><button type="button" class="close-btn" aria-label="Cancel and close">×</button></div>
     <input type="hidden" id="wifi-id"><label>Note / device<input id="wifi-note" maxlength="80" placeholder="e.g. Home router, Gaming PC"></label>
     <div class="form-two"><label>Data used<input id="wifi-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Unit<select id="wifi-unit"><option value="GB">GB</option><option value="MB">MB</option></select></label></div>
     <label>Date<input id="wifi-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-wifi">Delete</button><button type="submit" class="primary-btn">Save usage</button></div>
