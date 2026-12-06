@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Track income, payments and Wi-Fi usage in one place.">
+  <title>PocketFlow — Money & Wi-Fi</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>Pocket<span class="brand-light">Flow</span><small>PERSONAL DASHBOARD</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-btn active" data-tab="overview"><span>◫</span> Overview</button>
+      <button class="nav-btn" data-tab="money"><span>↗</span> Income & payments</button>
+      <button class="nav-btn" data-tab="wifi"><span>⌁</span> Wi-Fi tracker</button>
+      <div class="sidebar-bottom">
+        <div class="sync-card"><span class="sync-dot"></span><div><b id="sync-title">Local mode</b><small id="sync-sub">Connect cloud in Settings</small></div></div>
+        <button class="nav-btn" data-tab="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="today-label">PERSONAL FINANCE</div><h1 id="page-title">Overview</h1></div>
+        <div class="top-actions"><span class="month-pill" id="month-label"></span><button class="avatar" id="user-avatar">PF</button></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><h2>Your month, at a glance.</h2><p>A clearer view of where your money and data go.</p></div><button class="primary-btn" id="quick-add">＋ Add transaction</button></div>
+        <div class="stats-grid">
+          <article class="stat-card income-card"><div class="stat-top"><span>MONTHLY INCOME</span><span class="stat-icon">↗</span></div><strong id="ov-income">EGP 0.00</strong><small>Money received this month</small></article>
+          <article class="stat-card expense-card"><div class="stat-top"><span>MONTHLY PAYMENTS</span><span class="stat-icon">↘</span></div><strong id="ov-expense">EGP 0.00</strong><small>Money paid this month</small></article>
+          <article class="stat-card balance-card"><div class="stat-top"><span>NET THIS MONTH</span><span class="stat-icon">◈</span></div><strong id="ov-net">EGP 0.00</strong><small>Income minus payments</small></article>
+          <article class="stat-card wifi-card"><div class="stat-top"><span>WI-FI USED THIS MONTH</span><span class="stat-icon">⌁</span></div><strong id="ov-wifi">0 GB</strong><small id="ov-wifi-count">0 manual entries</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Money activity</h3><p>Income and payments this month</p></div><button class="text-btn" data-go="money">View all →</button></div><div class="chart-wrap"><canvas id="money-chart" height="210"></canvas></div><div class="legend"><span><i class="legend-dot green"></i> Income</span><span><i class="legend-dot orange"></i> Payments</span></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Your latest records</p></div></div><div id="recent-list" class="activity-list"><div class="empty-state">Nothing here yet. Add your first record.</div></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-money">
+        <div class="section-intro"><div><h2>Income & payments</h2><p>Keep every incoming and outgoing amount organized by month.</p></div><button class="primary-btn" id="add-money">＋ Add record</button></div>
+        <div class="filter-row"><div class="segmented"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="income">Income</button><button class="filter" data-filter="expense">Payments</button></div><input type="month" id="money-month"></div>
+        <div class="table-panel"><div class="table-head"><span>DESCRIPTION</span><span>CATEGORY</span><span>DATE</span><span>AMOUNT</span><span></span></div><div id="money-list"></div></div>
+      </section>
+
+      <section class="page" id="page-wifi">
+        <div class="section-intro"><div><h2>Wi-Fi usage</h2><p>Manually log your data usage and keep track of your monthly total.</p></div><button class="primary-btn" id="add-wifi">＋ Log usage</button></div>
+        <div class="wifi-summary"><div><span class="summary-label">TOTAL USED THIS MONTH</span><strong id="wifi-total">0 GB</strong><small id="wifi-entries">0 entries recorded</small></div><div class="usage-ring" id="usage-ring"><div><b id="usage-percent">—</b><small>of limit</small></div></div><div class="limit-setting"><label for="data-limit">Monthly data limit</label><div class="limit-input"><input type="number" id="data-limit" min="0" step="1" value="0"><span>GB</span></div><small>Set to 0 if you have no fixed limit.</small></div></div>
+        <div class="filter-row"><h3 class="subheading">Usage history</h3><input type="month" id="wifi-month"></div>
+        <div class="table-panel"><div class="table-head wifi-table-head"><span>NOTE / DEVICE</span><span>DATE</span><span>DATA USED</span><span></span></div><div id="wifi-list"></div></div>
+        <p class="hint">Tip: enter the amount shown by your router or internet provider. This tracker does not read your router automatically.</p>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-intro"><div><h2>Settings</h2><p>Set up cloud sync so your records follow you across devices.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-panel"><div class="panel-head"><div><h3>Cloud sync</h3><p>Use a free Supabase project to sync between your phone and computer.</p></div><span class="cloud-symbol">☁</span></div>
+            <label>Supabase project URL<input id="sb-url" placeholder="https://your-project.supabase.co"></label>
+            <label>Supabase anon / publishable key<input id="sb-key" placeholder="sb_publishable_... or anon key"></label>
+            <div class="button-row"><button class="primary-btn" id="connect-cloud">Connect & sign in</button><button class="secondary-btn" id="disconnect-cloud">Disconnect</button></div>
+            <div id="cloud-status" class="status-message">Not connected. Your records are currently stored on this device only.</div>
+            <div id="auth-area" class="auth-area hidden"><label>Email address<input type="email" id="auth-email" placeholder="you@example.com"></label><button class="secondary-btn" id="send-link">Email me a sign-in link</button></div>
+          </article>
+          <article class="panel settings-panel"><div class="panel-head"><div><h3>Preferences</h3><p>Choose how amounts and dates appear.</p></div></div>
+            <label>Currency<select id="currency"><option value="EGP">EGP — Egyptian pound</option><option value="USD">USD — US dollar</option><option value="EUR">EUR — Euro</option><option value="SAR">SAR — Saudi riyal</option><option value="GBP">GBP — British pound</option></select></label>
+            <label>Display name<input id="display-name" placeholder="Your name"></label>
+            <button class="secondary-btn" id="save-settings">Save preferences</button>
+          </article>
+          <article class="panel settings-panel"><div class="panel-head"><div><h3>Your data</h3><p>Export a backup or clear records from this device.</p></div></div><div class="button-row"><button class="secondary-btn" id="export-data">Export JSON backup</button><button class="danger-btn" id="clear-data">Clear local data</button></div><p class="hint">Cloud records are protected by your Supabase account. Clearing local data does not delete cloud records.</p></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="nav-btn active" data-tab="overview"><span>◫</span><small>Home</small></button><button class="nav-btn" data-tab="money"><span>↗</span><small>Money</small></button><button class="nav-btn" data-tab="wifi"><span>⌁</span><small>Wi-Fi</small></button><button class="nav-btn" data-tab="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+
+  <dialog id="money-dialog" class="modal"><form method="dialog" id="money-form"><div class="modal-head"><div><span class="eyebrow">MONEY TRACKER</span><h2 id="money-modal-title">Add a record</h2></div><button class="close-btn" value="cancel">×</button></div>
+    <input type="hidden" id="money-id"><div class="type-switch"><button type="button" class="type-choice selected" data-type="income">↗ Income</button><button type="button" class="type-choice" data-type="expense">↘ Payment</button></div>
+    <label>Description<input id="money-description" required maxlength="80" placeholder="e.g. Monthly salary, Internet bill"></label>
+    <div class="form-two"><label>Amount<input id="money-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select id="money-category"><option>Salary</option><option>Freelance</option><option>Gift</option><option>Food</option><option>Bills</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Other</option></select></label></div>
+    <label>Date<input id="money-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-money">Delete</button><button type="submit" class="primary-btn">Save record</button></div>
+  </form></dialog>
+
+  <dialog id="wifi-dialog" class="modal"><form method="dialog" id="wifi-form"><div class="modal-head"><div><span class="eyebrow">WI-FI TRACKER</span><h2 id="wifi-modal-title">Log data usage</h2></div><button class="close-btn" value="cancel">×</button></div>
+    <input type="hidden" id="wifi-id"><label>Note / device<input id="wifi-note" maxlength="80" placeholder="e.g. Home router, Gaming PC"></label>
+    <div class="form-two"><label>Data used<input id="wifi-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Unit<select id="wifi-unit"><option value="GB">GB</option><option value="MB">MB</option></select></label></div>
+    <label>Date<input id="wifi-date" type="date" required></label><div class="modal-actions"><button type="button" class="secondary-btn" id="delete-wifi">Delete</button><button type="submit" class="primary-btn">Save usage</button></div>
+  </form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

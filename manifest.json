@@ -1,0 +1,17 @@
+{
+  "name": "PocketFlow \u2014 Money & Wi-Fi",
+  "short_name": "PocketFlow",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#101827",
+  "description": "Track income, payments and Wi-Fi usage.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
