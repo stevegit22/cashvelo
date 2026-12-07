@@ -10,7 +10,7 @@ import android.content.Intent;
 import android.net.Uri;
 
 public class MainActivity extends Activity {
-    private static final String HOME = "https://stevegit22.github.io/pocketflow/";
+    private static final String HOME = "https://stevegit22.github.io/cashvelo/";
     private WebView web;
 
     @Override public void onCreate(Bundle state) {
@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
 
     private void loadIntent(Intent intent) {
         Uri data = intent == null ? null : intent.getData();
-        if (data != null && "https".equals(data.getScheme()) && "stevegit22.github.io".equals(data.getHost()) && data.getPath() != null && data.getPath().startsWith("/pocketflow/")) {
+        if (data != null && "https".equals(data.getScheme()) && "stevegit22.github.io".equals(data.getHost()) && data.getPath() != null && data.getPath().startsWith("/cashvelo/")) {
             web.loadUrl(data.toString());
         } else {
             web.loadUrl(HOME);
