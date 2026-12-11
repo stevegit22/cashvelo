@@ -25,3 +25,18 @@ input,select,textarea{font-size:16px}
 
 /* CashVelo is focused on personal finance; hide the retired Wi-Fi tracker UI. */
 .nav-btn[data-tab="wifi"], .wifi-card, #page-wifi, #wifi-dialog { display: none !important; }
+
+/* CashVelo Arabic language layout */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+html[lang="ar"] body{font-family:'Cairo','DM Sans',sans-serif}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .sidebar{inset:0 0 0 auto}
+html[dir="rtl"] .main{margin-left:0;margin-right:248px}
+html[dir="rtl"] .nav-btn{text-align:right}
+html[dir="rtl"] .topbar,html[dir="rtl"] .welcome-row,html[dir="rtl"] .section-intro,html[dir="rtl"] .panel-head,html[dir="rtl"] .activity-item,html[dir="rtl"] .data-row,html[dir="rtl"] .plan-item-head,html[dir="rtl"] .plan-item-foot{direction:rtl}
+html[dir="rtl"] .activity-copy,html[dir="rtl"] .activity-amount{text-align:right}
+html[dir="rtl"] .table-head,html[dir="rtl"] .data-row{direction:rtl}
+html[dir="rtl"] .edit-record-btn{justify-self:start}
+html[dir="rtl"] .mobile-nav{direction:rtl}
+html[dir="rtl"] .settings-panel input,html[dir="rtl"] .settings-panel select,html[dir="rtl"] .modal input,html[dir="rtl"] .modal select{text-align:right}
+@media(max-width:700px){html[dir="rtl"] .main{margin-right:0;margin-left:0}}
