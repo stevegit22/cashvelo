@@ -1,4 +1,4 @@
-const CACHE='cashvelo-v10';
+const CACHE='cashvelo-v11';
 const FILES=['./','./index.html','./styles.css','./app.js','./config.js','./manifest.json','./icon.svg','./apple-touch-icon.png'];
 
 self.addEventListener('install',event=>{
