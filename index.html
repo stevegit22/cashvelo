@@ -24,7 +24,7 @@
   <title>CashVelo — Free Personal Finance & Expense Tracker</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261212-noappearance">
+  <link rel="stylesheet" href="styles.css?v=20261212-darkgold">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -138,6 +138,13 @@
             <button class="secondary-btn" id="save-settings">Save preferences</button>
           </article>
           <article class="panel settings-panel"><div class="panel-head"><div><h3>Your data</h3><p>Export a backup or clear records from this device.</p></div></div><div class="button-row"><button class="secondary-btn" id="export-data">Export JSON backup</button><button class="danger-btn" id="clear-data">Clear local data</button></div><p class="hint">Cloud records are protected by your Supabase account. Clearing local data does not delete cloud records.</p></article>
+          <article class="panel settings-panel theme-settings-panel">
+            <div class="panel-head"><div><h3>Theme</h3><p>Choose how CashVelo looks.</p></div><span class="theme-symbol">◐</span></div>
+            <div class="theme-switch" role="group" aria-label="Choose theme">
+              <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="true"><span>◐</span> Dark</button>
+              <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false"><span>☀</span> Light</button>
+            </div>
+          </article>
 
         </div>
       </section>
@@ -162,6 +169,6 @@
   </form></dialog>
   <div id="toast" class="toast"></div>
   <script src="config.js"></script>
-  <script src="app.js?v=20261212-noappearance"></script>
+  <script src="app.js?v=20261212-darkgold"></script>
 </body>
 </html>
