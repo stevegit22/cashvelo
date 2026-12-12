@@ -39,3 +39,37 @@ html[dir="rtl"] .edit-record-btn{justify-self:start}
 html[dir="rtl"] .mobile-nav{direction:rtl}
 html[dir="rtl"] .settings-panel input,html[dir="rtl"] .settings-panel select,html[dir="rtl"] .modal input,html[dir="rtl"] .modal select{text-align:right}
 @media(max-width:700px){html[dir="rtl"] .main{margin-right:0;margin-left:0}}
+
+/* CashVelo appearance customization */
+:root{--blue:#526cf5;--accent-soft:#eef0ff;--surface:#fff;--ink:#172033;--bg:#f4f6fa;--muted:#8791a5;--line:#e9edf3}
+body{background:var(--bg);color:var(--ink)}
+.primary-btn{background:var(--blue);box-shadow:0 5px 14px color-mix(in srgb,var(--blue) 18%,transparent)}
+.primary-btn:hover{background:color-mix(in srgb,var(--blue) 86%,#000)}
+.brand-mark{background:var(--blue)}
+.avatar{color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,white)}
+.nav-btn.active span{color:color-mix(in srgb,var(--blue) 70%,white)}
+.text-btn{color:var(--blue)}
+.settings-panel .appearance-label{font-size:11px;font-weight:700;color:#59657a;margin:15px 0 10px}
+.theme-swatches{display:flex;gap:12px;align-items:center;margin:0 0 16px}
+.theme-swatch{width:38px;height:38px;padding:4px;border:2px solid transparent;border-radius:50%;background:transparent}
+.theme-swatch i{display:block;width:100%;height:100%;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #00000012}
+.theme-swatch.active{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 13%,transparent)}
+.appearance-preview{display:flex;align-items:center;gap:10px;padding:13px 14px;margin:4px 0 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:11px}
+.appearance-preview b{margin-left:auto;color:var(--blue);font:800 12px Manrope}
+.preview-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 15%,transparent)}
+body[data-theme="dark"],body[data-theme="amoled"]{--bg:#0d1421;--surface:#151f30;--ink:#edf2fb;--muted:#9aa8bd;--line:#29364b;background:var(--bg);color:var(--ink)}
+body[data-theme="amoled"]{--bg:#000;--surface:#090909;--line:#242424}
+body[data-theme="dark"] .panel,body[data-theme="dark"] .table-panel,body[data-theme="amoled"] .panel,body[data-theme="amoled"] .table-panel,body[data-theme="dark"] .stat-card,body[data-theme="amoled"] .stat-card{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .month-pill,body[data-theme="amoled"] .month-pill,body[data-theme="dark"] .settings-panel input,body[data-theme="dark"] .settings-panel select,body[data-theme="amoled"] .settings-panel input,body[data-theme="amoled"] .settings-panel select,body[data-theme="dark"] .search-input,body[data-theme="amoled"] .search-input{background:#101a29;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .table-head,body[data-theme="amoled"] .table-head{background:#101a29;color:var(--muted)}
+body[data-theme="dark"] .data-row,body[data-theme="amoled"] .data-row,body[data-theme="dark"] .activity-item,body[data-theme="amoled"] .activity-item,body[data-theme="dark"] .plan-item,body[data-theme="amoled"] .plan-item{border-color:var(--line)}
+body[data-theme="dark"] .secondary-btn,body[data-theme="amoled"] .secondary-btn{background:#263349;color:#e6edf8}
+body[data-theme="dark"] .status-message,body[data-theme="amoled"] .status-message{background:#101a29;color:var(--muted)}
+body[data-theme="dark"] .filter-row input[type=month],body[data-theme="amoled"] .filter-row input[type=month]{background:#101a29;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .segmented,body[data-theme="amoled"] .segmented{background:#101a29}
+body[data-theme="dark"] .filter.active,body[data-theme="amoled"] .filter.active{background:#263349;color:var(--ink)}
+body[data-theme="dark"] .progress-track,body[data-theme="amoled"] .progress-track{background:#29364b}
+body[data-theme="dark"] .appearance-preview,body[data-theme="amoled"] .appearance-preview{background:#101a29;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .settings-panel label,body[data-theme="amoled"] .settings-panel label{color:#c2ccda}
+body[data-theme="dark"] .danger-btn,body[data-theme="amoled"] .danger-btn{background:#3a2027;color:#ff9aa5}
+@media(max-width:700px){body[data-theme="dark"] .mobile-nav,body[data-theme="amoled"] .mobile-nav{background:#101722;border-color:var(--line)}body[data-theme="dark"] .mobile-nav .nav-btn.active,body[data-theme="amoled"] .mobile-nav .nav-btn.active{background:#263349}}
