@@ -65,8 +65,6 @@ function applyTheme(){
  const theme=settings.theme==='light'?'light':'dark';
  settings.theme=theme;
  document.body.dataset.theme=theme;
- const favicon=document.querySelector('link[rel="icon"]');
- if(favicon)favicon.href=theme==='light'?'icon-light.svg':'icon.svg';
  document.querySelectorAll('[data-theme-choice]').forEach(button=>{
    const active=button.dataset.themeChoice===theme;
    button.classList.toggle('active',active);
