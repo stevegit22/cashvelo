@@ -138,6 +138,21 @@
             <button class="secondary-btn" id="save-settings">Save preferences</button>
           </article>
           <article class="panel settings-panel"><div class="panel-head"><div><h3>Your data</h3><p>Export a backup or clear records from this device.</p></div></div><div class="button-row"><button class="secondary-btn" id="export-data">Export JSON backup</button><button class="danger-btn" id="clear-data">Clear local data</button></div><p class="hint">Cloud records are protected by your Supabase account. Clearing local data does not delete cloud records.</p></article>
+          <article class="panel settings-panel appearance-panel">
+            <div class="panel-head"><div><h3>Appearance & themes</h3><p>Customize CashVelo's colors and overall theme.</p></div><span class="cloud-symbol">◐</span></div>
+            <label>Color theme<select id="appearance-theme"><option value="light">Light</option><option value="dark">Dark</option><option value="amoled">AMOLED black</option></select></label>
+            <div class="appearance-label">Accent color</div>
+            <div class="theme-swatches" id="appearance-colors">
+              <button type="button" class="theme-swatch active" data-color="blue" aria-label="Blue" title="Blue"><i style="--swatch:#526cf5"></i></button>
+              <button type="button" class="theme-swatch" data-color="violet" aria-label="Violet" title="Violet"><i style="--swatch:#8b70f5"></i></button>
+              <button type="button" class="theme-swatch" data-color="emerald" aria-label="Emerald" title="Emerald"><i style="--swatch:#159b78"></i></button>
+              <button type="button" class="theme-swatch" data-color="rose" aria-label="Rose" title="Rose"><i style="--swatch:#e16b83"></i></button>
+              <button type="button" class="theme-swatch" data-color="amber" aria-label="Amber" title="Amber"><i style="--swatch:#d18b35"></i></button>
+            </div>
+            <div class="appearance-preview" id="appearance-preview"><span class="preview-dot"></span><span>Live theme preview</span><b>CashVelo</b></div>
+            <div class="button-row"><button class="secondary-btn" id="reset-appearance" type="button">Reset appearance</button></div>
+            <p class="hint">Your choice is saved with your preferences and synced to your account when cloud sync is connected.</p>
+          </article>
         </div>
       </section>
     </main>
