@@ -60,22 +60,11 @@ $('#delete-wifi').onclick=()=>{const id=$('#wifi-id').value;wifi=wifi.filter(x=>
 function renderWifi(){const m=$('#wifi-month').value||monthNow(),list=monthRecords(wifi,m).sort((a,b)=>b.date.localeCompare(a.date)),total=list.reduce((a,x)=>a+x.gb,0),limit=Number(settings.limit)||0,pct=limit?Math.min(100,total/limit*100):0;$('#wifi-total').textContent=total.toFixed(2)+' GB';$('#wifi-entries').textContent=list.length+' entries recorded';$('#usage-percent').textContent=limit?Math.round(pct)+'%':'—';$('#usage-ring').style.background=`conic-gradient(#6d83ff ${pct*3.6}deg,#33415a 0deg)`;$('#data-limit').value=limit;$('#wifi-list').innerHTML=list.length?list.map(x=>`<div class="data-row wifi-data-row"><div><b>${esc(x.note)}</b><small>${x.unit==='MB'?x.amount+' MB':x.amount+' GB'}</small></div><span>${x.date}</span><b>${x.gb.toFixed(2)} GB</b><button class="row-actions" data-edit-wifi="${x.id}">···</button></div>`).join(''):'<div class="empty-state">No Wi-Fi usage logged for this month.</div>';$$('[data-edit-wifi]').forEach(b=>b.onclick=()=>openWifi(b.dataset.editWifi))}
 $('#data-limit').onchange=()=>{settings.limit=Math.max(0,Number($('#data-limit').value)||0);persist();renderWifi()};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderAll(){renderOverview();renderMoney();renderWifi();renderPlans();renderAnalytics();$('#currency').value=settings.currency;$('#language').value=settings.language||'en';$('#display-name').value=settings.name||'';$('#user-avatar').textContent=(settings.name||'CV').slice(0,2).toUpperCase();applyAppearance();applyLanguage()}
-function applyAppearance(){
- const themes=['light','dark','amoled'],colors={blue:'#526cf5',violet:'#8b70f5',emerald:'#159b78',rose:'#e16b83',amber:'#d18b35'};
- if(!themes.includes(settings.theme))settings.theme='light';
- if(!Object.prototype.hasOwnProperty.call(colors,settings.accent))settings.accent='blue';
- document.body.dataset.theme=settings.theme;
- document.documentElement.style.setProperty('--blue',colors[settings.accent]);
- const themeSelect=$('#appearance-theme');if(themeSelect)themeSelect.value=settings.theme;
- $('#appearance-colors .theme-swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===settings.accent));
-}
+function renderAll(){renderOverview();renderMoney();renderWifi();renderPlans();renderAnalytics();$('#currency').value=settings.currency;$('#language').value=settings.language||'en';$('#display-name').value=settings.name||'';$('#user-avatar').textContent=(settings.name||'CV').slice(0,2).toUpperCase();applyLanguage()}
 function persist(){saveLocal();if(sb&&user)syncCloud()}
 $('#language').onchange=()=>{settings.language=$('#language').value==='ar'?'ar':'en';persist();applyLanguage();renderAll();toast(settings.language==='ar'?'تم تغيير اللغة':'Language changed')};
 $('#save-settings').onclick=()=>{settings.currency=$('#currency').value;settings.name=$('#display-name').value.trim();persist();renderAll();toast('Preferences saved')};
-$('#appearance-theme').onchange=()=>{settings.theme=$('#appearance-theme').value;applyAppearance();persist();toast('Theme updated')};
-$('#appearance-colors').addEventListener('click',e=>{const b=e.target.closest('[data-color]');if(!b)return;settings.accent=b.dataset.color;applyAppearance();persist();toast('Accent color updated')});
-$('#reset-appearance').onclick=()=>{settings.theme='light';settings.accent='blue';applyAppearance();persist();toast('Appearance reset')};
+settings.accent='blue';applyAppearance();persist();toast('Appearance reset')};
 $('#export-data').onclick=()=>{const blob=new Blob([JSON.stringify({money,wifi,settings},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cashvelo-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('#clear-data').onclick=()=>{if(confirm('Clear all records stored on this device? Cloud records will not be deleted.')){money=[];wifi=[];persist();renderAll();toast('Local records cleared')}};
 function setCloudStatus(title,sub,msg){$('#sync-title').textContent=title;$('#sync-sub').textContent=sub;$('#cloud-status').textContent=msg}
