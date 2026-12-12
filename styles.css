@@ -132,16 +132,3 @@ body[data-theme="light"] .theme-option.active{background:#fff8e7;border-color:#d
 @media(max-width:1100px){.main{padding:28px 25px}}
 @media(max-width:700px){.main{padding:23px 16px 100px}.panel,.table-panel,.stat-card{border-radius:17px}}
 
-
-/* Light mode branding: switch the sidebar and CashVelo logo to dark-on-light. */
-body[data-theme="light"] .sidebar{background:#fff;color:#172033;border-right:1px solid #e6eaf1;box-shadow:0 4px 24px #17203308}
-body[data-theme="light"] .brand{color:#172033}
-body[data-theme="light"] .brand-mark{background:#172033;color:#f1d58e}
-body[data-theme="light"] .brand-light{color:#52627c}
-body[data-theme="light"] .brand small{color:#8791a5}
-body[data-theme="light"] .side-label{color:#9aa3b2}
-body[data-theme="light"] .sidebar .nav-btn{color:#647087}
-body[data-theme="light"] .sidebar .nav-btn.active,body[data-theme="light"] .sidebar .nav-btn:hover{background:#f0f2f7;color:#172033}
-body[data-theme="light"] .sidebar .nav-btn.active span{color:#a77b22}
-body[data-theme="light"] .sync-card{background:#f4f6fa;color:#172033}
-body[data-theme="light"] .sync-card small{color:#8791a5}
