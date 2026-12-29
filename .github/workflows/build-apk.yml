@@ -1,0 +1,36 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+    paths: ["index.html","styles.css","styles-normal.css","app.js","config.js","icon.svg","android/**",".github/workflows/build-apk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - name: Install SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+      - name: Build APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: "1.${{ github.run_number }}"
+        run: |
+          export VERSION_CODE=$((VERSION_CODE + 100))
+          bash android/build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: cashvelo-apk, path: cashvelo.apk}
+      - name: Publish to latest release
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "CashVelo (latest)" --notes "Latest APK, rebuilt automatically on every web update."
+          gh release upload latest cashvelo.apk --clobber
